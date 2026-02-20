@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Math MCQ Test Creator - Enhanced</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 15px;
+            line-height: 1.5;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #333;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .header-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .save-status {
+            font-size: 0.8rem;
+            color: #4CAF50;
+            margin-top: 8px;
+            padding: 4px 12px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* ===== MAIN CONTROLS ===== */
+        .main-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #607D8B, #455A64);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #388E3C);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid #ddd;
+            color: #555;
+        }
+
+        .btn-outline:hover {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        /* ===== QUESTION COUNT SELECTOR ===== */
+        .question-selector {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .question-selector-title {
+            font-weight: 600;
+            color: #1565C0;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .quick-select {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #90CAF9;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1565C0;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover, .quick-btn.active {
+            background: #1976D2;
+            color: white;
+            border-color: #1976D2;
+        }
+
+        .custom-count {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .custom-count label {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .custom-count input {
+            width: 80px;
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .custom-count input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        /* ===== SYMBOL PANEL ===== */
+        .symbol-panel {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .symbol-panel-header {
+            background: #f5f5f5;
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .symbol-panel-header:hover {
+            background: #eeeeee;
+        }
+
+        .symbol-panel-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .symbol-panel-toggle {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .symbol-panel-content {
+            padding: 15px;
+            display: none;
+        }
+
+        .symbol-panel-content.show {
+            display: block;
+        }
+
+        .symbol-category {
+            margin-bottom: 15px;
+        }
+
+        .symbol-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .symbol-category-title {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .symbol-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .symbol-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 8px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.15s;
+        }
+
+        .symbol-btn:hover {
+            background: #e3f2fd;
+            border-color: #2196F3;
+            transform: scale(1.1);
+        }
+
+        .symbol-btn.fraction-btn {
+            font-size: 0.85rem;
+            padding: 0 12px;
+        }
+
+        /* ===== SHORTCUTS HELP ===== */
+        .shortcuts-section {
+            margin-bottom: 20px;
+        }
+
+        .shortcuts-toggle {
+            width: 100%;
+            padding: 12px 15px;
+            background: #fff9e6;
+            border: 1px solid #ffe082;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #f57c00;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shortcuts-toggle:hover {
+            background: #fff3cd;
+        }
+
+        .shortcuts-content {
+            display: none;
+            background: white;
+            border: 1px solid #ffe082;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .shortcuts-content.show {
+            display: block;
+        }
+
+        .shortcut-category {
+            margin-bottom: 15px;
+        }
+
+        .shortcut-category-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            padding: 5px 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 6px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+            background: #fafafa;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .shortcut-item code {
+            background: #e3f2fd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #1565C0;
+        }
+
+        .shortcut-item .symbol {
+            font-size: 1rem;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* ===== QUESTIONS CONTAINER ===== */
+        .questions-container {
+            margin-top: 20px;
+        }
+
+        .question-block {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.2s;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1976D2;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .small-btn {
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .small-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .question-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .question-input:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        .question-input.question-main {
+            font-size: 1.05rem;
+            min-height: 50px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-label-text {
+            font-weight: bold;
+            color: #333;
+            margin-right: 5px;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* ===== SETTINGS PANEL ===== */
+        .settings-panel {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .settings-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .setting-item label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 700px;
+            margin: 20px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Paste Modal Specific */
+        .paste-instructions {
+            background: #e3f2fd;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #1565C0;
+        }
+
+        .paste-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .paste-textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        .format-examples {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .format-examples h4 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .format-example {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            border: 1px solid #eee;
+        }
+
+        /* Preview Modal */
+        .preview-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 6px;
+        }
+
+        .preview-question {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .preview-question:last-child {
+            border-bottom: none;
+        }
+
+        .preview-question-num {
+            font-weight: bold;
+            color: #1976D2;
+        }
+
+        .preview-question-text {
+            margin: 5px 0;
+        }
+
+        .preview-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .preview-answer {
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: #4CAF50;
+            font-weight: 500;
+        }
+
+        .preview-warning {
+            color: #f57c00;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .preview-summary {
+            background: #e8f5e9;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .preview-summary.has-warnings {
+            background: #fff3e0;
+        }
+
+        /* Confirmation Modal */
+        .confirm-modal .modal {
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .confirm-modal .modal-body {
+            padding: 30px;
+        }
+
+        .confirm-modal h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .confirm-modal p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .confirm-modal .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* ===== ANSWER KEY SECTION ===== */
+        .answer-key-section {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .answer-key-section.show {
+            display: block;
+        }
+
+        .answer-key-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .answer-key-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .answer-key-item {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            border: 1px solid #ddd;
+        }
+
+        /* ===== PRINT-ONLY ELEMENTS ===== */
+        .print-header,
+        .print-question,
+        .print-footer,
+        .print-answer-key {
+            display: none;
+        }
+
+        /* ===== FRACTION DISPLAY (Screen - Inline Preview) ===== */
+        .fraction-inline {
+            display: inline;
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.3rem;
+            }
+
+            .main-controls {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .quick-select {
+                justify-content: center;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shortcuts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .preview-options {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                margin: 10px;
+            }
+
+            .paste-textarea {
+                min-height: 200px;
+            }
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-family: "Times New Roman", Times, serif !important;
+                font-size: 12pt !important;
+                line-height: 1.5 !important;
+            }
+
+            .container {
+                box-shadow: none !important;
+                padding: 0 !important;
+                max-width: none !important;
+                border-radius: 0 !important;
+            }
+
+            /* Hide ALL screen elements */
+            .header,
+            .main-controls,
+            .question-selector,
+            .symbol-panel,
+            .shortcuts-section,
+            .settings-panel,
+            .questions-container,
+            .empty-state,
+            .modal-overlay,
+            .answer-key-section {
+                display: none !important;
+            }
+
+            /* Show print elements */
+            .print-header,
+            .print-questions-wrapper,
+            .print-question,
+            .print-answer-key {
+                display: block !important;
+            }
+
+            /* ===== PRINT HEADER ===== */
+            .print-header {
+                border: 2px solid black !important;
+                padding: 12px 15px !important;
+                margin-bottom: 20px !important;
+                page-break-inside: avoid !important;
+            }
+
+            .print-header-row {
+                display: flex !important;
+                justify-content: space-between !important;
+                margin-bottom: 10px !important;
+                flex-wrap: wrap !important;
+                gap: 10px !important;
+            }
+
+            .print-header-row:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            .print-field {
+                font-size: 11pt !important;
+            }
+
+            .print-field-line {
+                display: inline-block !important;
+                border-bottom: 1px solid black !important;
+                min-width: 100px !important;
+                margin-left: 5px !important;
+            }
+
+            .print-field-line.short {
+                min-width: 50px !important;
+            }
+
+            .print-field-line.medium {
+                min-width: 80px !important;
+            }
+
+            /* ===== PRINT QUESTIONS ===== */
+            .print-question {
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+            }
+
+            .print-question-text {
+                font-size: 12pt !important;
+                margin-bottom: 8px !important;
+                text-align: left !important;
+            }
+
+            .print-question-number {
+                font-weight: bold !important;
+                font-size: 12pt !important;
+            }
+
+            .print-options {
+                margin-left: 18px !important;
+            }
+
+            .print-option {
+                display: flex !important;
+                align-items: flex-start !important;
+                margin-bottom: 4px !important;
+                font-size: 11pt !important;
+            }
+
+            .print-option-circle {
+                display: inline-block !important;
+                width: 12px !important;
+                height: 12px !important;
+                border: 1.5pt solid black !important;
+                border-radius: 50% !important;
+                margin-right: 8px !important;
+                margin-top: 3px !important;
+                flex-shrink: 0 !important;
+            }
+
+            .print-option-label {
+                font-weight: bold !important;
+                margin-right: 5px !important;
+                min-width: 22px !important;
+            }
+
+            /* ===== VERTICAL FRACTIONS ===== */
+            .print-fraction {
+                display: inline-flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                vertical-align: middle !important;
+                margin: 0 4px !important;
+                text-align: center !important;
+            }
+
+            .print-fraction .numerator {
+                border-bottom: 1pt solid black !important;
+                padding: 0 6px 2px 6px !important;
+                min-width: 20px !important;
+            }
+
+            .print-fraction .denominator {
+                padding: 2px 6px 0 6px !important;
+                min-width: 20px !important;
+            }
+
+            /* Big brackets / bars around vertical fractions */
+            .print-fraction-group {
+                display: inline-flex !important;
+                align-items: center !important;
+            }
+
+            .print-fraction-group .print-fraction {
+                margin: 0 2px !important;
+            }
+
+            .print-bracket {
+                display: inline-block !important;
+                font-size: 1.8em !important;
+                line-height: 1 !important;
+                transform: scaleY(1.3) !important;
+                transform-origin: center !important;
+                margin: 0 1px !important;
+            }
+
+            /* ===== ANSWER KEY ===== */
+            .print-answer-key {
+                page-break-before: always !important;
+                padding-top: 20px !important;
+            }
+
+            .print-answer-key-title {
+                font-size: 14pt !important;
+                font-weight: bold !important;
+                text-align: center !important;
+                margin-bottom: 20px !important;
+                padding-bottom: 10px !important;
+                border-bottom: 2px solid black !important;
+            }
+
+            .print-answer-key-grid {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 10px !important;
+            }
+
+            .print-answer-key-item {
+                padding: 5px 15px !important;
+                border: 1px solid black !important;
+                font-size: 11pt !important;
+            }
+
+            /* ===== PAGE SETUP ===== */
+            @page {
+                size: A4;
+                margin: 0.75in;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>📝 Math MCQ Test Creator</h1>
+            <p class="header-subtitle">Create and print professional math tests easily</p>
+            <div class="save-status" id="saveStatus">✓ Auto-save enabled</div>
+        </div>
+
+        <!-- ===== MAIN CONTROL BUTTONS ===== -->
+        <div class="main-controls">
+            <button class="btn btn-secondary" onclick="showPasteModal()">📋 Paste Complete Test</button>
+            <button class="btn btn-warning" onclick="exportTest()">📤 Export Test</button>
+            <button class="btn btn-danger" onclick="showClearConfirm()">🗑️ Clear All</button>
+            <button class="btn btn-success" onclick="printTest()">🖨️ Print / PDF</button>
+        </div>
+
+        <!-- ===== QUESTION COUNT SELECTOR ===== -->
+        <div class="question-selector">
+            <div class="question-selector-title">📊 Number of Questions</div>
+            <div class="quick-select">
+                <button class="quick-btn" onclick="generateQuestions(5)">5</button>
+                <button class="quick-btn" onclick="generateQuestions(10)">10</button>
+                <button class="quick-btn" onclick="generateQuestions(15)">15</button>
+                <button class="quick-btn" onclick="generateQuestions(20)">20</button>
+                <button class="quick-btn" onclick="generateQuestions(25)">25</button>
+                <button class="quick-btn" onclick="generateQuestions(30)">30</button>
+            </div>
+            <div class="custom-count">
+                <label>Or enter custom (1-50):</label>
+                <input type="number" id="customCount" min="1" max="50" placeholder="e.g. 12" onkeypress="handleCustomCountEnter(event)">
+                <button class="btn btn-primary" onclick="generateCustomQuestions()">Create Test</button>
+            </div>
+        </div>
+
+        <!-- ===== SETTINGS PANEL ===== -->
+        <div class="settings-panel">
+            <div class="settings-title">⚙️ Print Settings</div>
+            <div class="setting-item">
+                <input type="checkbox" id="verticalFractions" checked>
+                <label for="verticalFractions">Display fractions vertically in PDF (e.g., {2/3} or 2/3 becomes stacked)</label>
+            </div>
+            <div class="setting-item">
+                <input type="checkbox" id="printAnswerKeyToggle">
+                <label for="printAnswerKeyToggle">Include Answer Key page (if answers were imported)</label>
+            </div>
+        </div>
+
+        <!-- ===== SYMBOL PANEL ===== -->
+        <div class="symbol-panel">
+            <div class="symbol-panel-header" onclick="toggleSymbolPanel()">
+                <span class="symbol-panel-title">🔢 Math Symbols (Click to Insert)</span>
+                <span class="symbol-panel-toggle" id="symbolToggleText">▼ Expand</span>
+            </div>
+            <div class="symbol-panel-content" id="symbolPanelContent">
+                <!-- Basic Operators -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Basic Operators</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('+')" title="plus">+</span>
+                        <span class="symbol-btn" onclick="insertSymbol('−')" title="minus">−</span>
+                        <span class="symbol-btn" onclick="insertSymbol('×')" title="multiply">×</span>
+                        <span class="symbol-btn" onclick="insertSymbol('÷')" title="divide">÷</span>
+                        <span class="symbol-btn" onclick="insertSymbol('=')" title="equals">=</span>
+                        <span class="symbol-btn" onclick="insertSymbol('≠')" title="not equal">≠</span>
+                        <span class="symbol-btn" onclick="insertSymbol('<')" title="less than">&lt;</span>
+                        <span class="symbol-btn" onclick="insertSymbol('>')" title="greater than">&gt;</span>
+                        <span class="symbol-btn" onclick="insertSymbol('≤')" title="less or equal">≤</span>
+                        <span class="symbol-btn" onclick="insertSymbol('≥')" title="greater or equal">≥</span>
+                        <span class="symbol-btn" onclick="insertSymbol('≈')" title="approximately">≈</span>
+                        <span class="symbol-btn" onclick="insertSymbol('±')" title="plus minus">±</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∓')" title="minus plus">∓</span>
+                    </div>
+                </div>
+
+                <!-- Roots & Powers -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Roots & Powers</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('√')" title="sqrt">√</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∛')" title="cbrt">∛</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∜')" title="4th root">∜</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁰')" title="^0">⁰</span>
+                        <span class="symbol-btn" onclick="insertSymbol('¹')" title="^1">¹</span>
+                        <span class="symbol-btn" onclick="insertSymbol('²')" title="^2">²</span>
+                        <span class="symbol-btn" onclick="insertSymbol('³')" title="^3">³</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁴')" title="^4">⁴</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁵')" title="^5">⁵</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁶')" title="^6">⁶</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁷')" title="^7">⁷</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁸')" title="^8">⁸</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⁹')" title="^9">⁹</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ⁿ')" title="^n">ⁿ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ˣ')" title="^x">ˣ</span>
+                    </div>
+                </div>
+
+                <!-- Subscripts -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Subscripts</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('₀')" title="_0">₀</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₁')" title="_1">₁</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₂')" title="_2">₂</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₃')" title="_3">₃</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₄')" title="_4">₄</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₅')" title="_5">₅</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₆')" title="_6">₆</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₇')" title="_7">₇</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₈')" title="_8">₈</span>
+                        <span class="symbol-btn" onclick="insertSymbol('₉')" title="_9">₉</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ₙ')" title="_n">ₙ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ₓ')" title="_x">ₓ</span>
+                    </div>
+                </div>
+
+                <!-- Greek Letters -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Greek Letters (Lowercase)</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('α')" title="alpha">α</span>
+                        <span class="symbol-btn" onclick="insertSymbol('β')" title="beta">β</span>
+                        <span class="symbol-btn" onclick="insertSymbol('γ')" title="gamma">γ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('δ')" title="delta">δ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ε')" title="epsilon">ε</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ζ')" title="zeta">ζ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('η')" title="eta">η</span>
+                        <span class="symbol-btn" onclick="insertSymbol('θ')" title="theta">θ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ι')" title="iota">ι</span>
+                        <span class="symbol-btn" onclick="insertSymbol('κ')" title="kappa">κ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('λ')" title="lambda">λ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('μ')" title="mu">μ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ν')" title="nu">ν</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ξ')" title="xi">ξ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('π')" title="pi">π</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ρ')" title="rho">ρ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('σ')" title="sigma">σ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('τ')" title="tau">τ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('υ')" title="upsilon">υ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('φ')" title="phi">φ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('χ')" title="chi">χ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ψ')" title="psi">ψ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('ω')" title="omega">ω</span>
+                    </div>
+                </div>
+
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Greek Letters (Uppercase)</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('Γ')" title="Gamma">Γ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Δ')" title="Delta">Δ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Θ')" title="Theta">Θ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Λ')" title="Lambda">Λ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Ξ')" title="Xi">Ξ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Π')" title="Pi">Π</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Σ')" title="Sigma">Σ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Φ')" title="Phi">Φ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Ψ')" title="Psi">Ψ</span>
+                        <span class="symbol-btn" onclick="insertSymbol('Ω')" title="Omega">Ω</span>
+                    </div>
+                </div>
+
+                <!-- Fractions -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Common Fractions</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('½')" title="1/2">½</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅓')" title="1/3">⅓</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅔')" title="2/3">⅔</span>
+                        <span class="symbol-btn" onclick="insertSymbol('¼')" title="1/4">¼</span>
+                        <span class="symbol-btn" onclick="insertSymbol('¾')" title="3/4">¾</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅕')" title="1/5">⅕</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅖')" title="2/5">⅖</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅗')" title="3/5">⅗</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅘')" title="4/5">⅘</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅙')" title="1/6">⅙</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅐')" title="1/7">⅐</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅛')" title="1/8">⅛</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅜')" title="3/8">⅜</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅝')" title="5/8">⅝</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⅞')" title="7/8">⅞</span>
+                        <span class="symbol-btn fraction-btn" onclick="insertFraction()" title="Custom Fraction">{a/b}</span>
+                    </div>
+                </div>
+
+                <!-- Special Symbols -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Special Symbols</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('∞')" title="infinity">∞</span>
+                        <span class="symbol-btn" onclick="insertSymbol('°')" title="degree">°</span>
+                        <span class="symbol-btn" onclick="insertSymbol('%')" title="percent">%</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∑')" title="sum">∑</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∏')" title="product">∏</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∫')" title="integral">∫</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∬')" title="double integral">∬</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∂')" title="partial">∂</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∇')" title="nabla">∇</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∴')" title="therefore">∴</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∵')" title="because">∵</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∝')" title="proportional">∝</span>
+                        <span class="symbol-btn" onclick="insertSymbol('·')" title="cdot">·</span>
+                        <span class="symbol-btn" onclick="insertSymbol('•')" title="bullet">•</span>
+                    </div>
+                </div>
+
+                <!-- Geometry -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Geometry</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('∠')" title="angle">∠</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∟')" title="right angle">∟</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∡')" title="measured angle">∡</span>
+                        <span class="symbol-btn" onclick="insertSymbol('△')" title="triangle">△</span>
+                        <span class="symbol-btn" onclick="insertSymbol('□')" title="square">□</span>
+                        <span class="symbol-btn" onclick="insertSymbol('▭')" title="rectangle">▭</span>
+                        <span class="symbol-btn" onclick="insertSymbol('○')" title="circle">○</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∥')" title="parallel">∥</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⊥')" title="perpendicular">⊥</span>
+                        <span class="symbol-btn" onclick="insertSymbol('≅')" title="congruent">≅</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∼')" title="similar">∼</span>
+                    </div>
+                </div>
+
+                <!-- Set Theory & Logic -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Set Theory & Logic</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('∈')" title="element">∈</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∉')" title="not element">∉</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⊂')" title="subset">⊂</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⊃')" title="superset">⊃</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⊆')" title="subset eq">⊆</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⊇')" title="superset eq">⊇</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∪')" title="union">∪</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∩')" title="intersection">∩</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∅')" title="empty set">∅</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∀')" title="for all">∀</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∃')" title="exists">∃</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∄')" title="not exists">∄</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∧')" title="and">∧</span>
+                        <span class="symbol-btn" onclick="insertSymbol('∨')" title="or">∨</span>
+                        <span class="symbol-btn" onclick="insertSymbol('¬')" title="not">¬</span>
+                    </div>
+                </div>
+
+                <!-- Arrows -->
+                <div class="symbol-category">
+                    <div class="symbol-category-title">Arrows</div>
+                    <div class="symbol-row">
+                        <span class="symbol-btn" onclick="insertSymbol('→')" title="right arrow">→</span>
+                        <span class="symbol-btn" onclick="insertSymbol('←')" title="left arrow">←</span>
+                        <span class="symbol-btn" onclick="insertSymbol('↑')" title="up arrow">↑</span>
+                        <span class="symbol-btn" onclick="insertSymbol('↓')" title="down arrow">↓</span>
+                        <span class="symbol-btn" onclick="insertSymbol('↔')" title="left-right">↔</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⇒')" title="implies">⇒</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⇐')" title="implied by">⇐</span>
+                        <span class="symbol-btn" onclick="insertSymbol('⇔')" title="iff">⇔</span>
+                        <span class="symbol-btn" onclick="insertSymbol('↗')" title="NE arrow">↗</span>
+                        <span class="symbol-btn" onclick="insertSymbol('↘')" title="SE arrow">↘</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SHORTCUTS HELP ===== -->
+        <div class="shortcuts-section">
+            <button class="shortcuts-toggle" onclick="toggleShortcuts()">
+                <span>📖 Keyboard Shortcuts - Type these and press Space</span>
+                <span id="shortcutsToggleIcon">▼</span>
+            </button>
+            <div class="shortcuts-content" id="shortcutsContent">
+                <!-- Basic Operators -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Basic Operators</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>xx</code> <span class="symbol">×</span></div>
+                        <div class="shortcut-item"><code>times</code> <span class="symbol">×</span></div>
+                        <div class="shortcut-item"><code>//</code> <span class="symbol">÷</span></div>
+                        <div class="shortcut-item"><code>divide</code> <span class="symbol">÷</span></div>
+                        <div class="shortcut-item"><code>!=</code> <span class="symbol">≠</span></div>
+                        <div class="shortcut-item"><code>=/=</code> <span class="symbol">≠</span></div>
+                        <div class="shortcut-item"><code>&lt;=</code> <span class="symbol">≤</span></div>
+                        <div class="shortcut-item"><code>&gt;=</code> <span class="symbol">≥</span></div>
+                        <div class="shortcut-item"><code>~=</code> <span class="symbol">≈</span></div>
+                        <div class="shortcut-item"><code>approx</code> <span class="symbol">≈</span></div>
+                        <div class="shortcut-item"><code>+-</code> <span class="symbol">±</span></div>
+                        <div class="shortcut-item"><code>-+</code> <span class="symbol">∓</span></div>
+                    </div>
+                </div>
+
+                <!-- Roots & Powers -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Roots & Powers</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>sqrt</code> <span class="symbol">√</span></div>
+                        <div class="shortcut-item"><code>cbrt</code> <span class="symbol">∛</span></div>
+                        <div class="shortcut-item"><code>^0</code> <span class="symbol">⁰</span></div>
+                        <div class="shortcut-item"><code>^1</code> <span class="symbol">¹</span></div>
+                        <div class="shortcut-item"><code>^2</code> <span class="symbol">²</span></div>
+                        <div class="shortcut-item"><code>sq</code> <span class="symbol">²</span></div>
+                        <div class="shortcut-item"><code>^3</code> <span class="symbol">³</span></div>
+                        <div class="shortcut-item"><code>cubed</code> <span class="symbol">³</span></div>
+                        <div class="shortcut-item"><code>^4</code> <span class="symbol">⁴</span></div>
+                        <div class="shortcut-item"><code>^5</code> <span class="symbol">⁵</span></div>
+                        <div class="shortcut-item"><code>^n</code> <span class="symbol">ⁿ</span></div>
+                        <div class="shortcut-item"><code>^x</code> <span class="symbol">ˣ</span></div>
+                    </div>
+                </div>
+
+                <!-- Subscripts -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Subscripts</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>_0</code> <span class="symbol">₀</span></div>
+                        <div class="shortcut-item"><code>_1</code> <span class="symbol">₁</span></div>
+                        <div class="shortcut-item"><code>_2</code> <span class="symbol">₂</span></div>
+                        <div class="shortcut-item"><code>_3</code> <span class="symbol">₃</span></div>
+                        <div class="shortcut-item"><code>_n</code> <span class="symbol">ₙ</span></div>
+                        <div class="shortcut-item"><code>_x</code> <span class="symbol">ₓ</span></div>
+                    </div>
+                </div>
+
+                <!-- Greek Letters -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Greek Letters</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>alpha</code> <span class="symbol">α</span></div>
+                        <div class="shortcut-item"><code>beta</code> <span class="symbol">β</span></div>
+                        <div class="shortcut-item"><code>gamma</code> <span class="symbol">γ</span></div>
+                        <div class="shortcut-item"><code>delta</code> <span class="symbol">δ</span></div>
+                        <div class="shortcut-item"><code>epsilon</code> <span class="symbol">ε</span></div>
+                        <div class="shortcut-item"><code>theta</code> <span class="symbol">θ</span></div>
+                        <div class="shortcut-item"><code>lambda</code> <span class="symbol">λ</span></div>
+                        <div class="shortcut-item"><code>mu</code> <span class="symbol">μ</span></div>
+                        <div class="shortcut-item"><code>pi</code> <span class="symbol">π</span></div>
+                        <div class="shortcut-item"><code>sigma</code> <span class="symbol">σ</span></div>
+                        <div class="shortcut-item"><code>phi</code> <span class="symbol">φ</span></div>
+                        <div class="shortcut-item"><code>omega</code> <span class="symbol">ω</span></div>
+                        <div class="shortcut-item"><code>Delta</code> <span class="symbol">Δ</span></div>
+                        <div class="shortcut-item"><code>Sigma</code> <span class="symbol">Σ</span></div>
+                        <div class="shortcut-item"><code>Omega</code> <span class="symbol">Ω</span></div>
+                    </div>
+                </div>
+
+                <!-- Fractions -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Fractions</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>1/2</code> <span class="symbol">½</span></div>
+                        <div class="shortcut-item"><code>half</code> <span class="symbol">½</span></div>
+                        <div class="shortcut-item"><code>1/3</code> <span class="symbol">⅓</span></div>
+                        <div class="shortcut-item"><code>2/3</code> <span class="symbol">⅔</span></div>
+                        <div class="shortcut-item"><code>1/4</code> <span class="symbol">¼</span></div>
+                        <div class="shortcut-item"><code>3/4</code> <span class="symbol">¾</span></div>
+                        <div class="shortcut-item"><code>1/5</code> <span class="symbol">⅕</span></div>
+                        <div class="shortcut-item"><code>1/8</code> <span class="symbol">⅛</span></div>
+                    </div>
+                </div>
+
+                <!-- Special Symbols -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Special Symbols</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>infinity</code> <span class="symbol">∞</span></div>
+                        <div class="shortcut-item"><code>inf</code> <span class="symbol">∞</span></div>
+                        <div class="shortcut-item"><code>degree</code> <span class="symbol">°</span></div>
+                        <div class="shortcut-item"><code>deg</code> <span class="symbol">°</span></div>
+                        <div class="shortcut-item"><code>sum</code> <span class="symbol">∑</span></div>
+                        <div class="shortcut-item"><code>int</code> <span class="symbol">∫</span></div>
+                        <div class="shortcut-item"><code>partial</code> <span class="symbol">∂</span></div>
+                        <div class="shortcut-item"><code>nabla</code> <span class="symbol">∇</span></div>
+                        <div class="shortcut-item"><code>therefore</code> <span class="symbol">∴</span></div>
+                        <div class="shortcut-item"><code>because</code> <span class="symbol">∵</span></div>
+                    </div>
+                </div>
+
+                <!-- Geometry -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Geometry</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>angle</code> <span class="symbol">∠</span></div>
+                        <div class="shortcut-item"><code>triangle</code> <span class="symbol">△</span></div>
+                        <div class="shortcut-item"><code>square</code> <span class="symbol">□</span></div>
+                        <div class="shortcut-item"><code>circle</code> <span class="symbol">○</span></div>
+                        <div class="shortcut-item"><code>parallel</code> <span class="symbol">∥</span></div>
+                        <div class="shortcut-item"><code>perp</code> <span class="symbol">⊥</span></div>
+                        <div class="shortcut-item"><code>congruent</code> <span class="symbol">≅</span></div>
+                        <div class="shortcut-item"><code>similar</code> <span class="symbol">∼</span></div>
+                    </div>
+                </div>
+
+                <!-- Set Theory -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Set Theory & Logic</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>element</code> <span class="symbol">∈</span></div>
+                        <div class="shortcut-item"><code>notin</code> <span class="symbol">∉</span></div>
+                        <div class="shortcut-item"><code>subset</code> <span class="symbol">⊂</span></div>
+                        <div class="shortcut-item"><code>union</code> <span class="symbol">∪</span></div>
+                        <div class="shortcut-item"><code>intersection</code> <span class="symbol">∩</span></div>
+                        <div class="shortcut-item"><code>emptyset</code> <span class="symbol">∅</span></div>
+                        <div class="shortcut-item"><code>forall</code> <span class="symbol">∀</span></div>
+                        <div class="shortcut-item"><code>exists</code> <span class="symbol">∃</span></div>
+                    </div>
+                </div>
+
+                <!-- Arrows -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Arrows</div>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><code>-></code> <span class="symbol">→</span></div>
+                        <div class="shortcut-item"><code><-</code> <span class="symbol">←</span></div>
+                        <div class="shortcut-item"><code><-></code> <span class="symbol">↔</span></div>
+                        <div class="shortcut-item"><code>=></code> <span class="symbol">⇒</span></div>
+                        <div class="shortcut-item"><code><=></code> <span class="symbol">⇔</span></div>
+                    </div>
+                </div>
+
+                <!-- Vertical Fraction -->
+                <div class="shortcut-category">
+                    <div class="shortcut-category-title">Vertical Fractions (for Print)</div>
+                    <div class="shortcuts-grid" style="grid-template-columns: 1fr;">
+                        <div class="shortcut-item" style="flex-direction: column; align-items: flex-start;">
+                            <div>Type <code>{numerator/denominator}</code> or plain <code>a/b</code> for vertical fractions in PDF</div>
+                            <div style="margin-top:5px;">Examples: <code>{x+1/x-1}</code>, <code>(2/3)</code>, <code>[2/3]</code>, <code>|2/3|</code></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== QUESTIONS CONTAINER ===== -->
+        <div class="questions-container" id="questionsContainer">
+            <div class="empty-state">
+                <div class="empty-state-icon">📝</div>
+                <p>Select the number of questions above to get started</p>
+                <p style="font-size: 0.9rem; color: #aaa;">Or paste a complete test using the "Paste Complete Test" button</p>
+            </div>
+        </div>
+
+        <!-- ===== ANSWER KEY DISPLAY (Screen) ===== -->
+        <div class="answer-key-section" id="answerKeySection">
+            <div class="answer-key-title">🔑 Answer Key (Detected from Import)</div>
+            <div class="answer-key-grid" id="answerKeyGrid"></div>
+        </div>
+
+        <!-- ===== PRINT-ONLY HEADER ===== -->
+        <div class="print-header">
+            <div class="print-header-row">
+                <span class="print-field">Name: <span class="print-field-line"></span></span>
+                <span class="print-field">Roll No: <span class="print-field-line short"></span></span>
+                <span class="print-field">Date: <span class="print-field-line medium"></span></span>
+            </div>
+            <div class="print-header-row">
+                <span class="print-field">Class: <span class="print-field-line short"></span></span>
+                <span class="print-field">Subject: <strong>Mathematics</strong></span>
+                <span class="print-field">Chapter: <span class="print-field-line"></span></span>
+            </div>
+        </div>
+
+        <!-- ===== PRINT-ONLY QUESTIONS ===== -->
+        <div class="print-questions-wrapper" id="printQuestionsWrapper"></div>
+
+        <!-- ===== PRINT-ONLY ANSWER KEY ===== -->
+        <div class="print-answer-key" id="printAnswerKeySection"></div>
+    </div>
+
+    <!-- ===== PASTE MODAL ===== -->
+    <div class="modal-overlay" id="pasteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>📋 Paste Complete Test</h2>
+                <button class="modal-close" onclick="hidePasteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="paste-instructions">
+                    <strong>Instructions:</strong> Paste your formatted test below. The system will automatically detect questions and options (A, B, C, D). Answers will be extracted separately if included.
+                </div>
+                <textarea class="paste-textarea" id="pasteTextarea" placeholder="Paste your test here...
+
+Example format:
+Q1: What is 2 + 2?
+A) 3
+B) 4
+C) 5
+D) 6
+Answer: B
+
+Q2: Find the value of π
+A) 3.14
+B) 2.71
+C) 1.41
+D) 1.73
+Answer: A"></textarea>
+                
+                <div class="format-examples">
+                    <h4>Supported Formats:</h4>
+                    <div class="format-example">Q1: Question text
+A) Option A
+B) Option B
+C) Option C
+D) Option D
+Answer: B</div>
+                    <div class="format-example">1. Question text
+(A) Option A
+(B) Option B
+(C) Option C
+(D) Option D</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hidePasteModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="previewImport()">👁️ Preview Import</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PREVIEW MODAL ===== -->
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>👁️ Preview Import</h2>
+                <button class="modal-close" onclick="hidePreviewModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-summary" id="previewSummary"></div>
+                <div class="preview-container" id="previewContainer"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hidePreviewModal()">Cancel</button>
+                <button class="btn btn-outline" onclick="backToPaste()">← Edit Text</button>
+                <button class="btn btn-success" onclick="confirmImport()">✓ Confirm & Import</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CLEAR CONFIRMATION MODAL ===== -->
+    <div class="modal-overlay confirm-modal" id="clearModal">
+        <div class="modal">
+            <div class="modal-body">
+                <h3>⚠️ Clear All Questions?</h3>
+                <p>This will delete all your typed questions and answers. This action cannot be undone.</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-outline" onclick="hideClearModal()">Cancel</button>
+                    <button class="btn btn-danger" onclick="clearAll()">Yes, Clear All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FRACTION INSERT MODAL ===== -->
+    <div class="modal-overlay confirm-modal" id="fractionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Insert Fraction</h2>
+                <button class="modal-close" onclick="hideFractionModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align:left;">
+                <div class="input-group">
+                    <label>Numerator (top):</label>
+                    <input type="text" class="question-input" id="fracNumerator" placeholder="e.g., x+1">
+                </div>
+                <div class="input-group">
+                    <label>Denominator (bottom):</label>
+                    <input type="text" class="question-input" id="fracDenominator" placeholder="e.g., x-1">
+                </div>
+                <p style="font-size:0.85rem;color:#666;margin-top:10px;">This will insert <code>{numerator/denominator}</code> which displays vertically when printed.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hideFractionModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmFractionInsert()">Insert Fraction</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== COMPLETE SYMBOL REPLACEMENTS (150+) =====
+        const symbolReplacements = {
+            // Basic Operators
+            'plus': '+',
+            'minus': '−',
+            'multiply': '×',
+            'times': '×',
+            'xx': '×',
+            'divide': '÷',
+            '//': '÷',
+            'equals': '=',
+            'notequal': '≠',
+            '!=': '≠',
+            '=/=': '≠',
+            'lessthan': '<',
+            'greaterthan': '>',
+            'lessequal': '≤',
+            '<=': '≤',
+            'greaterequal': '≥',
+            '>=': '≥',
+            'approx': '≈',
+            '~=': '≈',
+            'plusminus': '±',
+            '+-': '±',
+            'minusplus': '∓',
+            '-+': '∓',
+
+            // Roots & Powers
+            'sqrt': '√',
+            'squareroot': '√',
+            'cbrt': '∛',
+            'cuberoot': '∛',
+            'fourthroot': '∜',
+            '^0': '⁰',
+            '^1': '¹',
+            '^2': '²',
+            'sq': '²',
+            'squared': '²',
+            '^3': '³',
+            'cubed': '³',
+            '^4': '⁴',
+            '^5': '⁵',
+            '^6': '⁶',
+            '^7': '⁷',
+            '^8': '⁸',
+            '^9': '⁹',
+            '^n': 'ⁿ',
+            '^x': 'ˣ',
+            '^i': 'ⁱ',
+
+            // Subscripts
+            '_0': '₀',
+            '_1': '₁',
+            '_2': '₂',
+            '_3': '₃',
+            '_4': '₄',
+            '_5': '₅',
+            '_6': '₆',
+            '_7': '₇',
+            '_8': '₈',
+            '_9': '₉',
+            '_n': 'ₙ',
+            '_x': 'ₓ',
+            '_i': 'ᵢ',
+
+            // Greek Letters (Lowercase)
+            'alpha': 'α',
+            'beta': 'β',
+            'gamma': 'γ',
+            'delta': 'δ',
+            'epsilon': 'ε',
+            'zeta': 'ζ',
+            'eta': 'η',
+            'theta': 'θ',
+            'iota': 'ι',
+            'kappa': 'κ',
+            'lambda': 'λ',
+            'mu': 'μ',
+            'nu': 'ν',
+            'xi': 'ξ',
+            'omicron': 'ο',
+            'pi': 'π',
+            'rho': 'ρ',
+            'sigma': 'σ',
+            'tau': 'τ',
+            'upsilon': 'υ',
+            'phi': 'φ',
+            'chi': 'χ',
+            'psi': 'ψ',
+            'omega': 'ω',
+
+            // Greek Letters (Uppercase)
+            'Alpha': 'Α',
+            'Beta': 'Β',
+            'Gamma': 'Γ',
+            'Delta': 'Δ',
+            'Epsilon': 'Ε',
+            'Zeta': 'Ζ',
+            'Eta': 'Η',
+            'Theta': 'Θ',
+            'Iota': 'Ι',
+            'Kappa': 'Κ',
+            'Lambda': 'Λ',
+            'Mu': 'Μ',
+            'Nu': 'Ν',
+            'Xi': 'Ξ',
+            'Omicron': 'Ο',
+            'Pi': 'Π',
+            'Rho': 'Ρ',
+            'Sigma': 'Σ',
+            'Tau': 'Τ',
+            'Upsilon': 'Υ',
+            'Phi': 'Φ',
+            'Chi': 'Χ',
+            'Psi': 'Ψ',
+            'Omega': 'Ω',
+
+            // Special Symbols
+            'infinity': '∞',
+            'inf': '∞',
+            'degree': '°',
+            'deg': '°',
+            'percent': '%',
+            'sum': '∑',
+            'summation': '∑',
+            'product': '∏',
+            'integral': '∫',
+            'int': '∫',
+            'doubleint': '∬',
+            'tripleint': '∭',
+            'partial': '∂',
+            'nabla': '∇',
+            'gradient': '∇',
+
+            // Fractions
+            '1/2': '½',
+            'half': '½',
+            '1/3': '⅓',
+            'onethird': '⅓',
+            '2/3': '⅔',
+            'twothirds': '⅔',
+            '1/4': '¼',
+            'quarter': '¼',
+            '3/4': '¾',
+            'threequarters': '¾',
+            '1/5': '⅕',
+            '2/5': '⅖',
+            '3/5': '⅗',
+            '4/5': '⅘',
+            '1/6': '⅙',
+            '5/6': '⅚',
+            '1/7': '⅐',
+            '1/8': '⅛',
+            '3/8': '⅜',
+            '5/8': '⅝',
+            '7/8': '⅞',
+            '1/9': '⅑',
+            '1/10': '⅒',
+
+            // Geometry
+            'angle': '∠',
+            'rightangle': '∟',
+            'measuredangle': '∡',
+            'triangle': '△',
+            'square': '□',
+            'rectangle': '▭',
+            'circle': '○',
+            'parallel': '∥',
+            'perpendicular': '⊥',
+            'perp': '⊥',
+            'congruent': '≅',
+            'similar': '∼',
+
+            // Set Theory & Logic
+            'element': '∈',
+            'in': '∈',
+            'notin': '∉',
+            'subset': '⊂',
+            'superset': '⊃',
+            'subseteq': '⊆',
+            'superseteq': '⊇',
+            'union': '∪',
+            'intersection': '∩',
+            'emptyset': '∅',
+            'forall': '∀',
+            'exists': '∃',
+            'notexists': '∄',
+            'therefore': '∴',
+            'because': '∵',
+            'and': '∧',
+            'or': '∨',
+            'not': '¬',
+            'implies': '⇒',
+            'iff': '⇔',
+
+            // Arrows
+            'rightarrow': '→',
+            '->': '→',
+            'leftarrow': '←',
+            '<-': '←',
+            'uparrow': '↑',
+            'downarrow': '↓',
+            'leftrightarrow': '↔',
+            '<->': '↔',
+            'Rightarrow': '⇒',
+            '=>': '⇒',
+            'Leftarrow': '⇐',
+            'Leftrightarrow': '⇔',
+            '<=>': '⇔',
+
+            // Miscellaneous
+            'cdot': '·',
+            'bullet': '•',
+            'star': '★',
+            'check': '✓',
+            'cross': '✗',
+            'proportional': '∝',
+            'ratio': '∶',
+            'colon': '∶'
+        };
+
+        // Sort by length (longest first) for proper replacement
+        const sortedShortcuts = Object.keys(symbolReplacements).sort((a, b) => b.length - a.length);
+
+        // ===== STATE VARIABLES =====
+        let questionCount = 0;
+        let lastFocusedInput = null;
+        let autoSaveTimer = null;
+        let parsedQuestions = [];
+        let answerKey = {};
+
+        // ===== GENERATE QUESTIONS =====
+        function generateQuestions(count) {
+            if (count < 1 || count > 50) {
+                alert('Please enter a number between 1 and 50.');
+                return;
+            }
+
+            questionCount = count;
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            // Update quick select buttons
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (parseInt(btn.textContent) === count) {
+                    btn.classList.add('active');
+                }
+            });
+
+            for (let i = 1; i <= count; i++) {
+                const questionBlock = document.createElement('div');
+                questionBlock.className = 'question-block';
+                questionBlock.id = `questionBlock${i}`;
+                questionBlock.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Q${i}.</div>
+                    </div>
+                    <div class="input-group">
+                        <label>Question:</label>
+                        <input type="text" class="question-input question-main" 
+                               id="q${i}" 
+                               data-question="${i}" 
+                               data-field="question"
+                               placeholder="Type your question here... (use 2/3, (2/3), {a/b})"
+                               oninput="handleInput(this)"
+                               onkeydown="handleKeyDown(event, this)"
+                               onfocus="lastFocusedInput = this">
+                    </div>
+                    <div class="options-grid">
+                        <div class="input-group">
+                            <label><span class="option-label-text">(A)</span> Option A</label>
+                            <input type="text" class="question-input" 
+                                   id="q${i}a" 
+                                   data-question="${i}" 
+                                   data-field="a"
+                                   placeholder="Option A"
+                                   oninput="handleInput(this)"
+                                   onkeydown="handleKeyDown(event, this)"
+                                   onfocus="lastFocusedInput = this">
+                        </div>
+                        <div class="input-group">
+                            <label><span class="option-label-text">(B)</span> Option B</label>
+                            <input type="text" class="question-input" 
+                                   id="q${i}b" 
+                                   data-question="${i}" 
+                                   data-field="b"
+                                   placeholder="Option B"
+                                   oninput="handleInput(this)"
+                                   onkeydown="handleKeyDown(event, this)"
+                                   onfocus="lastFocusedInput = this">
+                        </div>
+                        <div class="input-group">
+                            <label><span class="option-label-text">(C)</span> Option C</label>
+                            <input type="text" class="question-input" 
+                                   id="q${i}c" 
+                                   data-question="${i}" 
+                                   data-field="c"
+                                   placeholder="Option C"
+                                   oninput="handleInput(this)"
+                                   onkeydown="handleKeyDown(event, this)"
+                                   onfocus="lastFocusedInput = this">
+                        </div>
+                        <div class="input-group">
+                            <label><span class="option-label-text">(D)</span> Option D</label>
+                            <input type="text" class="question-input" 
+                                   id="q${i}d" 
+                                   data-question="${i}" 
+                                   data-field="d"
+                                   placeholder="Option D"
+                                   oninput="handleInput(this)"
+                                   onkeydown="handleKeyDown(event, this)"
+                                   onfocus="lastFocusedInput = this">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(questionBlock);
+            }
+
+            // Focus first input
+            setTimeout(() => {
+                document.getElementById('q1').focus();
+            }, 100);
+            
+            localStorage.setItem('mcqQuestionCount', count);
+            updateSaveStatus('Created ' + count + ' questions');
+        }
+
+        function generateCustomQuestions() {
+            const input = document.getElementById('customCount');
+            const count = parseInt(input.value);
+            
+            if (isNaN(count) || count < 1 || count > 50) {
+                alert('Please enter a valid number between 1 and 50.');
+                input.focus();
+                return;
+            }
+            
+            generateQuestions(count);
+        }
+
+        function handleCustomCountEnter(event) {
+            if (event.key === 'Enter') {
+                generateCustomQuestions();
+            }
+        }
+
+        // ===== HANDLE INPUT (Symbol Replacement) =====
+        function handleInput(input) {
+            let value = input.value;
+            let cursorPos = input.selectionStart;
+            let replaced = false;
+
+            // Apply symbol replacements
+            for (const shortcut of sortedShortcuts) {
+                const symbol = symbolReplacements[shortcut];
+                
+                // Create pattern based on shortcut type
+                let pattern;
+                if (/^[a-zA-Z]+$/.test(shortcut)) {
+                    // Word shortcuts - match whole words (case insensitive for lowercase shortcuts)
+                    if (shortcut === shortcut.toLowerCase()) {
+                        pattern = new RegExp('\\b' + escapeRegExp(shortcut) + '\\b', 'gi');
+                    } else {
+                        // Case sensitive for uppercase shortcuts (Greek capitals)
+                        pattern = new RegExp('\\b' + escapeRegExp(shortcut) + '\\b', 'g');
+                    }
+                } else {
+                    // Symbol shortcuts - match exactly
+                    pattern = new RegExp(escapeRegExp(shortcut), 'g');
+                }
+                
+                if (pattern.test(value)) {
+                    const oldLength = value.length;
+                    value = value.replace(pattern, symbol);
+                    const lengthDiff = value.length - oldLength;
+                    cursorPos += lengthDiff;
+                    replaced = true;
+                }
+            }
+
+            if (replaced) {
+                input.value = value;
+                input.setSelectionRange(Math.max(0, cursorPos), Math.max(0, cursorPos));
+            }
+
+            scheduleAutoSave();
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // ===== HANDLE ENTER KEY =====
+        function handleKeyDown(event, input) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const qNum = parseInt(input.dataset.question);
+                const field = input.dataset.field;
+                
+                let nextInput = null;
+                
+                if (field === 'question') {
+                    nextInput = document.getElementById(`q${qNum}a`);
+                } else if (field === 'a') {
+                    nextInput = document.getElementById(`q${qNum}b`);
+                } else if (field === 'b') {
+                    nextInput = document.getElementById(`q${qNum}c`);
+                } else if (field === 'c') {
+                    nextInput = document.getElementById(`q${qNum}d`);
+                } else if (field === 'd') {
+                    if (qNum < questionCount) {
+                        nextInput = document.getElementById(`q${qNum + 1}`);
+                    }
+                }
+
+                if (nextInput) {
+                    nextInput.focus();
+                    nextInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        // ===== INSERT SYMBOL =====
+        function insertSymbol(symbol) {
+            if (lastFocusedInput) {
+                const input = lastFocusedInput;
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                const value = input.value;
+                
+                input.value = value.substring(0, start) + symbol + value.substring(end);
+                const newPos = start + symbol.length;
+                input.setSelectionRange(newPos, newPos);
+                input.focus();
+                
+                scheduleAutoSave();
+            } else {
+                alert('Please click on a question or option field first, then click a symbol to insert it.');
+            }
+        }
+
+        // ===== FRACTION INSERT =====
+        function insertFraction() {
+            if (!lastFocusedInput) {
+                alert('Please click on a question or option field first.');
+                return;
+            }
+            document.getElementById('fractionModal').classList.add('show');
+            document.getElementById('fracNumerator').focus();
+        }
+
+        function hideFractionModal() {
+            document.getElementById('fractionModal').classList.remove('show');
+            document.getElementById('fracNumerator').value = '';
+            document.getElementById('fracDenominator').value = '';
+        }
+
+        function confirmFractionInsert() {
+            const num = document.getElementById('fracNumerator').value.trim();
+            const den = document.getElementById('fracDenominator').value.trim();
+            
+            if (!num || !den) {
+                alert('Please enter both numerator and denominator.');
+                return;
+            }
+            
+            const fraction = `{${num}/${den}}`;
+            insertSymbol(fraction);
+            hideFractionModal();
+        }
+
+        // ===== TOGGLE PANELS =====
+        function toggleSymbolPanel() {
+            const content = document.getElementById('symbolPanelContent');
+            const toggleText = document.getElementById('symbolToggleText');
+            content.classList.toggle('show');
+            toggleText.textContent = content.classList.contains('show') ? '▲ Collapse' : '▼ Expand';
+        }
+
+        function toggleShortcuts() {
+            const content = document.getElementById('shortcutsContent');
+            const icon = document.getElementById('shortcutsToggleIcon');
+            content.classList.toggle('show');
+            icon.textContent = content.classList.contains('show') ? '▲' : '▼';
+        }
+
+        // ===== AUTO SAVE =====
+        function scheduleAutoSave() {
+            if (autoSaveTimer) clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(saveData, 1500);
+        }
+
+        function saveData() {
+            if (questionCount === 0) return;
+
+            const data = {
+                questionCount: questionCount,
+                questions: [],
+                answerKey: answerKey
+            };
+
+            for (let i = 1; i <= questionCount; i++) {
+                const qEl = document.getElementById(`q${i}`);
+                if (qEl) {
+                    data.questions.push({
+                        question: qEl.value || '',
+                        a: document.getElementById(`q${i}a`)?.value || '',
+                        b: document.getElementById(`q${i}b`)?.value || '',
+                        c: document.getElementById(`q${i}c`)?.value || '',
+                        d: document.getElementById(`q${i}d`)?.value || ''
+                    });
+                }
+            }
+
+            localStorage.setItem('mcqTestData', JSON.stringify(data));
+            updateSaveStatus('✓ Saved');
+        }
+
+        function loadSavedData() {
+            const savedData = localStorage.getItem('mcqTestData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    if (data.questionCount && data.questions) {
+                        generateQuestions(data.questionCount);
+                        data.questions.forEach((q, index) => {
+                            const qNum = index + 1;
+                            const qEl = document.getElementById(`q${qNum}`);
+                            if (qEl) {
+                                qEl.value = q.question || '';
+                                document.getElementById(`q${qNum}a`).value = q.a || '';
+                                document.getElementById(`q${qNum}b`).value = q.b || '';
+                                document.getElementById(`q${qNum}c`).value = q.c || '';
+                                document.getElementById(`q${qNum}d`).value = q.d || '';
+                            }
+                        });
+                        
+                        if (data.answerKey) {
+                            answerKey = data.answerKey;
+                            displayAnswerKey();
+                        }
+                        
+                        updateSaveStatus('✓ Data restored');
+                    }
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+        }
+
+        function updateSaveStatus(message) {
+            document.getElementById('saveStatus').textContent = message;
+        }
+
+        // ===== CLEAR ALL =====
+        function showClearConfirm() {
+            document.getElementById('clearModal').classList.add('show');
+        }
+
+        function hideClearModal() {
+            document.getElementById('clearModal').classList.remove('show');
+        }
+
+        function clearAll() {
+            hideClearModal();
+            localStorage.removeItem('mcqTestData');
+            localStorage.removeItem('mcqQuestionCount');
+            
+            questionCount = 0;
+            answerKey = {};
+            
+            document.getElementById('questionsContainer').innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📝</div>
+                    <p>Select the number of questions above to get started</p>
+                    <p style="font-size: 0.9rem; color: #aaa;">Or paste a complete test using the "Paste Complete Test" button</p>
+                </div>
+            `;
+            
+            document.getElementById('answerKeySection').classList.remove('show');
+            document.querySelectorAll('.quick-btn').forEach(btn => btn.classList.remove('active'));
+            
+            updateSaveStatus('All data cleared');
+        }
+
+        // ===== PASTE/IMPORT FEATURE =====
+        function showPasteModal() {
+            document.getElementById('pasteModal').classList.add('show');
+            document.getElementById('pasteTextarea').focus();
+        }
+
+        function hidePasteModal() {
+            document.getElementById('pasteModal').classList.remove('show');
+        }
+
+        function previewImport() {
+            const text = document.getElementById('pasteTextarea').value.trim();
+            
+            if (!text) {
+                alert('Please paste your test content first.');
+                return;
+            }
+            
+            parsedQuestions = parseTestText(text);
+            
+            if (parsedQuestions.length === 0) {
+                alert('Could not detect any questions. Please check your format and try again.\n\nMake sure each question has options labeled A), B), C), D) or (A), (B), (C), (D).');
+                return;
+            }
+            
+            displayPreview();
+            hidePasteModal();
+            document.getElementById('previewModal').classList.add('show');
+        }
+
+        function parseTestText(text) {
+            const questions = [];
+            const lines = text.split('\n');
+            
+            let currentQuestion = null;
+            let currentQuestionText = '';
+            let tempAnswerKey = {};
+            
+            // Patterns for detecting questions and options
+            const questionPatterns = [
+                /^Q\s*(\d+)\s*[:.]\s*(.*)/i,
+                /^Question\s*(\d+)\s*[:.]\s*(.*)/i,
+                /^(\d+)\s*[.):\]]\s*(.*)/,
+            ];
+            
+            const optionPatterns = [
+                /^\s*\(?([A-Da-d])\s*[.):\]]\s*(.*)/,
+                /^\s*([A-Da-d])\s*[.):\]]\s*(.*)/,
+            ];
+            
+            const answerPatterns = [
+                /^(?:Answer|Ans|Correct|Correct Answer)\s*[:.=-]\s*\(?([A-Da-d])\)?/i,
+            ];
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                
+                if (!line) continue;
+                
+                // Check for answer
+                let isAnswer = false;
+                for (const pattern of answerPatterns) {
+                    const match = line.match(pattern);
+                    if (match && currentQuestion !== null) {
+                        tempAnswerKey[currentQuestion] = match[1].toUpperCase();
+                        isAnswer = true;
+                        break;
+                    }
+                }
+                if (isAnswer) continue;
+                
+                // Check for new question
+                let isNewQuestion = false;
+                for (const pattern of questionPatterns) {
+                    const match = line.match(pattern);
+                    if (match) {
+                        // Save previous question
+                        if (currentQuestion !== null && currentQuestionText) {
+                            if (!questions[currentQuestion - 1]) {
+                                questions[currentQuestion - 1] = { question: '', a: '', b: '', c: '', d: '' };
+                            }
+                            questions[currentQuestion - 1].question = currentQuestionText.trim();
+                        }
+                        
+                        currentQuestion = parseInt(match[1]);
+                        currentQuestionText = match[2] || '';
+                        
+                        // Initialize question object
+                        while (questions.length < currentQuestion) {
+                            questions.push({ question: '', a: '', b: '', c: '', d: '' });
+                        }
+                        
+                        isNewQuestion = true;
+                        break;
+                    }
+                }
+                if (isNewQuestion) continue;
+                
+                // Check for option
+                let isOption = false;
+                for (const pattern of optionPatterns) {
+                    const match = line.match(pattern);
+                    if (match && currentQuestion !== null) {
+                        const optionLetter = match[1].toLowerCase();
+                        const optionText = match[2].trim();
+                        
+                        if (!questions[currentQuestion - 1]) {
+                            questions[currentQuestion - 1] = { question: '', a: '', b: '', c: '', d: '' };
+                        }
+                        questions[currentQuestion - 1][optionLetter] = optionText;
+                        isOption = true;
+                        break;
+                    }
+                }
+                if (isOption) continue;
+                
+                // If not question start or option, append to current question text
+                if (currentQuestion !== null && !isNewQuestion && !isOption) {
+                    currentQuestionText += ' ' + line;
+                }
+            }
+            
+            // Save last question
+            if (currentQuestion !== null && currentQuestionText) {
+                if (!questions[currentQuestion - 1]) {
+                    questions[currentQuestion - 1] = { question: '', a: '', b: '', c: '', d: '' };
+                }
+                questions[currentQuestion - 1].question = currentQuestionText.trim();
+            }
+            
+            // Store answer key
+            answerKey = tempAnswerKey;
+            
+            // Filter out empty questions
+            return questions.filter(q => q && (q.question || q.a || q.b || q.c || q.d));
+        }
+
+        function displayPreview() {
+            const container = document.getElementById('previewContainer');
+            const summary = document.getElementById('previewSummary');
+            
+            let warnings = [];
+            let html = '';
+            
+            parsedQuestions.forEach((q, index) => {
+                const qNum = index + 1;
+                const hasWarning = !q.question || !q.a || !q.b || !q.c || !q.d;
+                
+                if (!q.question) warnings.push(`Q${qNum}: Missing question text`);
+                if (!q.a) warnings.push(`Q${qNum}: Missing option A`);
+                if (!q.b) warnings.push(`Q${qNum}: Missing option B`);
+                if (!q.c) warnings.push(`Q${qNum}: Missing option C`);
+                if (!q.d) warnings.push(`Q${qNum}: Missing option D`);
+                
+                html += `
+                    <div class="preview-question ${hasWarning ? 'has-warning' : ''}">
+                        <div class="preview-question-num">Q${qNum}.</div>
+                        <div class="preview-question-text">${escapeHtml(q.question) || '<em style="color:#999;">(No question text)</em>'}</div>
+                        <div class="preview-options">
+                            <div>(A) ${escapeHtml(q.a) || '<em style="color:#999;">—</em>'}</div>
+                            <div>(B) ${escapeHtml(q.b) || '<em style="color:#999;">—</em>'}</div>
+                            <div>(C) ${escapeHtml(q.c) || '<em style="color:#999;">—</em>'}</div>
+                            <div>(D) ${escapeHtml(q.d) || '<em style="color:#999;">—</em>'}</div>
+                        </div>
+                        ${answerKey[qNum] ? `<div class="preview-answer">Answer: ${answerKey[qNum]}</div>` : ''}
+                        ${hasWarning ? '<div class="preview-warning">⚠️ Some fields are missing</div>' : ''}
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            const answerCount = Object.keys(answerKey).length;
+            summary.className = 'preview-summary' + (warnings.length > 0 ? ' has-warnings' : '');
+            summary.innerHTML = `
+                <div>
+                    <strong>Found ${parsedQuestions.length} question${parsedQuestions.length !== 1 ? 's' : ''}</strong>
+                    ${answerCount > 0 ? ` • ${answerCount} answer${answerCount !== 1 ? 's' : ''} detected` : ''}
+                    ${warnings.length > 0 ? ` • <span style="color:#f57c00;">${warnings.length} warning${warnings.length !== 1 ? 's' : ''}</span>` : ''}
+                </div>
+            `;
+        }
+
+        function hidePreviewModal() {
+            document.getElementById('previewModal').classList.remove('show');
+        }
+
+        function backToPaste() {
+            hidePreviewModal();
+            showPasteModal();
+        }
+
+        function confirmImport() {
+            if (parsedQuestions.length === 0) {
+                alert('No questions to import.');
+                return;
+            }
+            
+            if (parsedQuestions.length > 50) {
+                alert(`Found ${parsedQuestions.length} questions. Only the first 50 will be imported.`);
+                parsedQuestions = parsedQuestions.slice(0, 50);
+            }
+            
+            hidePreviewModal();
+            
+            // Generate question fields
+            generateQuestions(parsedQuestions.length);
+            
+            // Fill in the data
+            parsedQuestions.forEach((q, index) => {
+                const qNum = index + 1;
+                document.getElementById(`q${qNum}`).value = q.question || '';
+                document.getElementById(`q${qNum}a`).value = q.a || '';
+                document.getElementById(`q${qNum}b`).value = q.b || '';
+                document.getElementById(`q${qNum}c`).value = q.c || '';
+                document.getElementById(`q${qNum}d`).value = q.d || '';
+            });
+            
+            // Display answer key if available
+            displayAnswerKey();
+            
+            // Clear paste textarea
+            document.getElementById('pasteTextarea').value = '';
+            
+            // Save
+            saveData();
+            
+            // Scroll to first question
+            document.getElementById('q1').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            updateSaveStatus(`✓ Imported ${parsedQuestions.length} questions`);
+        }
+
+        function displayAnswerKey() {
+            const section = document.getElementById('answerKeySection');
+            const grid = document.getElementById('answerKeyGrid');
+            
+            if (Object.keys(answerKey).length === 0) {
+                section.classList.remove('show');
+                return;
+            }
+            
+            let html = '';
+            for (const [qNum, answer] of Object.entries(answerKey)) {
+                html += `<div class="answer-key-item"><strong>Q${qNum}:</strong> ${answer}</div>`;
+            }
+            
+            grid.innerHTML = html;
+            section.classList.add('show');
+        }
+
+        // ===== EXPORT TEST =====
+        function exportTest() {
+            if (questionCount === 0) {
+                alert('No questions to export. Create or import a test first.');
+                return;
+            }
+            
+            let exportText = '';
+            
+            for (let i = 1; i <= questionCount; i++) {
+                const q = document.getElementById(`q${i}`)?.value || '';
+                const a = document.getElementById(`q${i}a`)?.value || '';
+                const b = document.getElementById(`q${i}b`)?.value || '';
+                const c = document.getElementById(`q${i}c`)?.value || '';
+                const d = document.getElementById(`q${i}d`)?.value || '';
+                
+                if (!q && !a && !b && !c && !d) continue;
+                
+                exportText += `Q${i}: ${q}\n`;
+                exportText += `A) ${a}\n`;
+                exportText += `B) ${b}\n`;
+                exportText += `C) ${c}\n`;
+                exportText += `D) ${d}\n`;
+                
+                if (answerKey[i]) {
+                    exportText += `Answer: ${answerKey[i]}\n`;
+                }
+                
+                exportText += '\n';
+            }
+            
+            if (!exportText.trim()) {
+                alert('No question content to export.');
+                return;
+            }
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(exportText).then(() => {
+                alert('Test copied to clipboard!\n\nYou can now paste it into Word, Google Docs, or share with colleagues.');
+            }).catch(() => {
+                // Fallback
+                const textarea = document.createElement('textarea');
+                textarea.value = exportText;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('Test copied to clipboard!');
+            });
+        }
+
+        // ===== PRINT TEST =====
+        function printTest() {
+            if (questionCount === 0) {
+                alert('Please create a test first.');
+                return;
+            }
+            
+            let hasContent = false;
+            for (let i = 1; i <= questionCount; i++) {
+                if (document.getElementById(`q${i}`)?.value.trim()) {
+                    hasContent = true;
+                    break;
+                }
+            }
+            
+            if (!hasContent) {
+                alert('Please type at least one question before printing.');
+                return;
+            }
+            
+            generatePrintContent();
+            
+            setTimeout(() => {
+                window.print();
+            }, 100);
+        }
+
+        function generatePrintContent() {
+            const wrapper = document.getElementById('printQuestionsWrapper');
+            const useVerticalFractions = document.getElementById('verticalFractions').checked;
+            
+            wrapper.innerHTML = '';
+            
+            let questionNumber = 0;
+            
+            for (let i = 1; i <= questionCount; i++) {
+                const qText = document.getElementById(`q${i}`)?.value.trim() || '';
+                const optA = document.getElementById(`q${i}a`)?.value.trim() || '';
+                const optB = document.getElementById(`q${i}b`)?.value.trim() || '';
+                const optC = document.getElementById(`q${i}c`)?.value.trim() || '';
+                const optD = document.getElementById(`q${i}d`)?.value.trim() || '';
+                
+                if (!qText && !optA && !optB && !optC && !optD) continue;
+                
+                questionNumber++;
+                
+                const printQuestion = document.createElement('div');
+                printQuestion.className = 'print-question';
+                
+                // Process fractions for print
+                const processedQ = useVerticalFractions ? processFractions(qText) : escapeHtml(qText);
+                const processedA = useVerticalFractions ? processFractions(optA) : escapeHtml(optA);
+                const processedB = useVerticalFractions ? processFractions(optB) : escapeHtml(optB);
+                const processedC = useVerticalFractions ? processFractions(optC) : escapeHtml(optC);
+                const processedD = useVerticalFractions ? processFractions(optD) : escapeHtml(optD);
+                
+                printQuestion.innerHTML = `
+                    <div class="print-question-text">
+                        <span class="print-question-number">${questionNumber}.</span> ${processedQ || '(Question not entered)'}
+                    </div>
+                    <div class="print-options">
+                        <div class="print-option">
+                            <span class="print-option-circle"></span>
+                            <span class="print-option-label">(A)</span>
+                            <span>${processedA || '___________'}</span>
+                        </div>
+                        <div class="print-option">
+                            <span class="print-option-circle"></span>
+                            <span class="print-option-label">(B)</span>
+                            <span>${processedB || '___________'}</span>
+                        </div>
+                        <div class="print-option">
+                            <span class="print-option-circle"></span>
+                            <span class="print-option-label">(C)</span>
+                            <span>${processedC || '___________'}</span>
+                        </div>
+                        <div class="print-option">
+                            <span class="print-option-circle"></span>
+                            <span class="print-option-label">(D)</span>
+                            <span>${processedD || '___________'}</span>
+                        </div>
+                    </div>
+                `;
+                wrapper.appendChild(printQuestion);
+            }
+            
+            // Generate answer key for print if enabled
+            generatePrintAnswerKey();
+        }
+
+        function processFractions(text) {
+            if (!text) return '';
+
+            // 1) Escape HTML first
+            let processed = escapeHtml(text);
+
+            // 2) Handle {numerator/denominator} format (for algebraic fractions)
+            const complexFractionRegex = /\{([^{}\/]+)\/([^{}\/]+)\}/g;
+            processed = processed.replace(complexFractionRegex, (match, num, den) => {
+                return '<span class="print-fraction"><span class="numerator">' +
+                       num.trim() +
+                       '</span><span class="denominator">' +
+                       den.trim() +
+                       '</span></span>';
+            });
+
+            // 3) Handle plain numeric fractions like 2/3, 15/7, etc.
+            const simpleFractionRegex = /\b(\d+)\s*\/\s*(\d+)\b/g;
+            processed = processed.replace(simpleFractionRegex, (match, num, den) => {
+                return '<span class="print-fraction"><span class="numerator">' +
+                       num +
+                       '</span><span class="denominator">' +
+                       den +
+                       '</span></span>';
+            });
+
+            // 4) Wrap (fraction) with big parentheses
+            const parenRegex = /\(([ \t]*<span class="print-fraction">[\s\S]*?<\/span>[ \t]*)\)/g;
+            processed = processed.replace(parenRegex, (match, inner) => {
+                return '<span class="print-fraction-group">' +
+                       '<span class="print-bracket">(</span>' +
+                       inner +
+                       '<span class="print-bracket">)</span>' +
+                       '</span>';
+            });
+
+            // 5) Wrap [fraction] with big square brackets
+            const squareRegex = /\[([ \t]*<span class="print-fraction">[\s\S]*?<\/span>[ \t]*)\]/g;
+            processed = processed.replace(squareRegex, (match, inner) => {
+                return '<span class="print-fraction-group">' +
+                       '<span class="print-bracket">[</span>' +
+                       inner +
+                       '<span class="print-bracket">]</span>' +
+                       '</span>';
+            });
+
+            // 6) Wrap |fraction| with big absolute value bars
+            const absRegex = /\|([ \t]*<span class="print-fraction">[\s\S]*?<\/span>[ \t]*)\|/g;
+            processed = processed.replace(absRegex, (match, inner) => {
+                return '<span class="print-fraction-group">' +
+                       '<span class="print-bracket">|</span>' +
+                       inner +
+                       '<span class="print-bracket">|</span>' +
+                       '</span>';
+            });
+
+            return processed;
+        }
+
+        function generatePrintAnswerKey() {
+            const printAnswerKeySection = document.getElementById('printAnswerKeySection');
+            const shouldPrint = document.getElementById('printAnswerKeyToggle')?.checked;
+            
+            if (!printAnswerKeySection) return;
+            
+            if (!shouldPrint || Object.keys(answerKey).length === 0) {
+                printAnswerKeySection.innerHTML = '';
+                printAnswerKeySection.style.display = 'none';
+                return;
+            }
+            
+            let html = '<div class="print-answer-key-title">ANSWER KEY</div><div class="print-answer-key-grid">';
+            
+            for (const [qNum, answer] of Object.entries(answerKey)) {
+                html += `<div class="print-answer-key-item"><strong>Q${qNum}:</strong> ${answer}</div>`;
+            }
+            
+            html += '</div>';
+            printAnswerKeySection.innerHTML = html;
+            printAnswerKeySection.style.display = 'block';
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedData();
+        });
+
+        window.addEventListener('beforeunload', function() {
+            if (questionCount > 0) {
+                saveData();
+            }
+        });
+    </script>
+</body>
+</html>
